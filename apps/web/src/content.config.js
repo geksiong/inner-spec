@@ -32,6 +32,7 @@ export const collections = {
     compare: z.enum(Object.keys(kinds.ennea)),
     origin: z.string(),
     heard: z.string(),
+    centre: z.string(),
     wings: z.record(z.string(), z.string()),
     stress: z.object({ looks: z.string(), helps: z.string() }),
     growth: z.object({ looks: z.string(), try: z.string() }),

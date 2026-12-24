@@ -1,6 +1,6 @@
 ---
-/* How a type may form, its wings, and where it goes under pressure and at ease */
-import { kinds, lines } from '@inner-spec/core';
+/* A type's centre, how it may form, its wings, and where it goes under pressure and at ease */
+import { centres, centreText, kinds, lines } from '@inner-spec/core';
 import EnneagramFigure from './EnneagramFigure.jsx';
 import { YourWing } from '../islands/Mine.jsx';
 import { inline } from '../lib/words.js';
@@ -9,9 +9,22 @@ import { to } from '../lib/paths.js';
 const { code, data } = Astro.props;
 const [pressure, ease] = lines[code];
 const wings = Object.entries(data.wings).map(([key, text]) => ({ type: key.slice(1), text }));
+const centre = centres[code];
+const others = Object.keys(centres).filter((k) => centres[k] === centre && k !== String(code));
 const nameOf = (type) => inline(kinds.ennea[type].name);
 ---
 
+<h2>Its centre: {centre}</h2>
+<p>{centreText[centre]} Everyone has all three centres, and this is the one your type leans on most.</p>
+<p>{data.centre}</p>
+<p>The other {centre} types:</p>
+{others.map((k) => (
+  <div>
+    <a class="link" href={to.kind('ennea', k)}>
+      Type {k}, {nameOf(k)}
+    </a>
+  </div>
+))}
 <h2>How it may form</h2>
 <p>{data.origin}</p>
 <div class="note">

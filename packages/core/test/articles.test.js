@@ -67,6 +67,7 @@ test('enneagram: wings are the neighbours, and every part is there', () => {
     assert.ok(
       data.origin &&
         data.heard &&
+        data.centre &&
         data.stress.looks &&
         data.stress.helps &&
         data.growth.looks &&
