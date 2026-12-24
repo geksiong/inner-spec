@@ -1,7 +1,7 @@
 ---
 title: Why type descriptions feel so accurate
 gist: Some of that feeling is insight. Some of it is a well-known illusion.
-order: 15
+order: 16
 refs:
   - forer
   - barnum

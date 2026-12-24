@@ -81,7 +81,8 @@ test('enneagram: wings are the neighbours, and every part is there', () => {
       [k === 1 ? 9 : k - 1, k === 9 ? 1 : k + 1].map((w) => `w${w}`).sort(),
     );
     assert.ok(
-      data.origin &&
+      data.misread.length &&
+        data.origin &&
         data.heard &&
         data.centre &&
         data.stress.looks &&

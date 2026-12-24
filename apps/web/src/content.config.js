@@ -30,6 +30,7 @@ export const collections = {
   types: collection('types', { compare: z.enum(Object.keys(kinds.types)) }),
   enneagram: collection('enneagram', {
     compare: z.enum(Object.keys(kinds.ennea)),
+    misread,
     origin: z.string(),
     heard: z.string(),
     centre: z.string(),

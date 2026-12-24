@@ -1,7 +1,7 @@
 ---
 title: When your results disagree
 gist: Two frameworks can say opposite things about you, and both can have a point.
-order: 13
+order: 14
 misread:
   - claim: One of the results must be wrong.
     answer: Perhaps, but they may be answering different questions. How you act and why you act are not the same thing.

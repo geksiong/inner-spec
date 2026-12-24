@@ -1,7 +1,7 @@
 ---
 title: Can your personality change?
 gist: Yes, somewhat, and more with specific plans than with good intentions.
-order: 14
+order: 15
 refs:
   - roberts
   - hudson

@@ -1,7 +1,7 @@
 ---
 title: Types or traits?
 gist: Boxes are easier to remember. Sliding scales are closer to the evidence.
-order: 16
+order: 17
 refs:
   - mccrae
   - mbtiwiki

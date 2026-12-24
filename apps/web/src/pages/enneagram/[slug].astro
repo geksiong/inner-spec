@@ -1,6 +1,7 @@
 ---
 import { getEntry } from 'astro:content';
 import Kind from '../../layouts/Kind.astro';
+import Misread from '../../components/Misread.astro';
 import EnneagramDepth from '../../components/EnneagramDepth.astro';
 import { kindPaths } from '../../lib/kinds.js';
 
@@ -17,5 +18,6 @@ const theirPage = {
 ---
 
 <Kind lens="ennea" code={code} entry={entry} sources={[theirPage]}>
+  <Misread slot="before" items={entry.data.misread} />
   <EnneagramDepth slot="after" code={code} data={entry.data} />
 </Kind>

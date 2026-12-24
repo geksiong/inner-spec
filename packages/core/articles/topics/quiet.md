@@ -1,7 +1,7 @@
 ---
 title: Quiet people and leadership
 gist: Neither style leads better. It depends on who is being led.
-order: 19
+order: 21
 refs:
   - grant
 ---
