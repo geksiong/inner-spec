@@ -1,6 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { allQuestions as Q, kinds, read, isDone, traits, combine, functionsOf } from '../src/index.js';
+import {
+  allQuestions as Q,
+  kinds,
+  read,
+  isDone,
+  traits,
+  combine,
+  functionsOf,
+  weakestOf,
+} from '../src/index.js';
 import { answersFor } from './people.js';
 
 test('every one of the 16 types, 9 types and 4 styles can be reached', () => {
@@ -69,4 +78,7 @@ test('combining reports disagreement', () => {
 test('the leading and supporting functions follow type theory', () => {
   assert.deepEqual(functionsOf('INTP'), ['introverted thinking', 'extraverted intuition']);
   assert.deepEqual(functionsOf('ESFJ'), ['extraverted feeling', 'introverted sensing']);
+  assert.equal(weakestOf('INTP'), 'extraverted feeling');
+  assert.equal(weakestOf('ESFJ'), 'introverted thinking');
+  assert.equal(weakestOf('ENFP'), 'introverted sensing');
 });

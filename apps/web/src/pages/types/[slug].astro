@@ -1,6 +1,6 @@
 ---
 import { getEntry } from 'astro:content';
-import { functionsOf } from '@inner-spec/core';
+import { functionsOf, weakestOf } from '@inner-spec/core';
 import Kind from '../../layouts/Kind.astro';
 import TypeLetters from '../../components/TypeLetters.astro';
 import { kindPaths } from '../../lib/kinds.js';
@@ -10,13 +10,34 @@ export const getStaticPaths = kindPaths('types');
 const { code } = Astro.props;
 const entry = await getEntry('types', Astro.params.slug);
 const [lead, support] = functionsOf(code);
+const weakest = weakestOf(code);
+
+/* How each least-used function is said to turn up under stress */
+const clumsy = {
+  'extraverted sensing': 'losing yourself in food, screens or physical details',
+  'introverted sensing': 'getting stuck on a small fact, or on how your body feels',
+  'extraverted intuition': 'imagining everything that could go wrong',
+  'introverted intuition': 'reading dark meanings into events and the future',
+  'extraverted thinking': 'blunt criticism, of yourself or of others',
+  'introverted thinking': 'cold fault-finding, or a hunt for the one right answer',
+  'extraverted feeling': 'sudden touchiness, or an outburst that surprises everyone',
+  'introverted feeling': 'feeling hurt or alone, and hiding it',
+};
 ---
 
 <Kind lens="types" code={code} entry={entry}>
   <TypeLetters slot="before" code={code} />
   <h3>In type theory</h3>
   <p>
-    {code} leads with {lead}, supported by {support}. This layer is popular among enthusiasts, but research
-    has not backed up the theory behind it well. <a href={to.topic('functions')}>How the functions work</a>
+    {code} leads with {lead}, supported by {support}. Its least-used function is {weakest}, the opposite of
+    its lead.
+  </p>
+  <p>
+    That is how the theory explains the stress pattern above. When you are worn out, the least practised side
+    takes over and does its job clumsily: {clumsy[weakest]}.
+  </p>
+  <p>
+    This layer is popular among enthusiasts, but research has not backed up the theory behind it well.{' '}
+    <a href={to.topic('functions')}>How the functions work</a>
   </p>
 </Kind>

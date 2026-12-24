@@ -18,7 +18,7 @@ export { voices, partFields } from './data/parts.js';
 export { prompts, second } from './data/story.js';
 export { meet, crowds, split } from './data/connections.js';
 
-export { allQuestions, answered, count, isDone, read, functionsOf } from './engine/scoring.js';
+export { allQuestions, answered, count, isDone, read, functionsOf, weakestOf } from './engine/scoring.js';
 export { traits, combine, level } from './engine/combine.js';
 export { spec, bridge, styleOf, suitedPractices, practiceForDay } from './engine/guidance.js';
 export { readValues, pulls, valueLines, listOf } from './engine/values.js';

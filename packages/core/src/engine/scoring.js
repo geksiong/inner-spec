@@ -84,3 +84,10 @@ export function functionsOf(code) {
     ? [`extraverted ${outer}`, `introverted ${inner}`]
     : [`introverted ${inner}`, `extraverted ${outer}`];
 }
+
+/* The least-used function, in the same theory: the opposite of the leading one, facing the other way. */
+export function weakestOf(code) {
+  const [facing, lead] = functionsOf(code)[0].split(' ');
+  const opposite = { sensing: 'intuition', intuition: 'sensing', thinking: 'feeling', feeling: 'thinking' };
+  return `${facing === 'extraverted' ? 'introverted' : 'extraverted'} ${opposite[lead]}`;
+}
