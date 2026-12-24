@@ -4,11 +4,13 @@ import { lenses } from '@inner-spec/core';
 const drawings = {
   mindful: <path d="M3 9q4.5-5 9 0t9 0M3 16q4.5-5 9 0t9 0" />,
   stoic: <path d="M4 5h16M6 20h12M8 5v15M12 5v15M16 5v15" />,
-  zen: <path d="M17 5.5A8.6 8.6 0 1 0 20.4 11" />,
+  zen: <circle cx="12" cy="12" r="9" />,
   tao: (
     <>
-      <circle cx="12" cy="12" r="9" />
-      <path d="M12 3a4.5 4.5 0 0 1 0 9 4.5 4.5 0 0 0 0 9" />
+      <circle cx="12" cy="12" r="9.5" fill="#fff" stroke-width="1" />
+      <path d="M12 2a5 5 0 0 1 0 10 5 5 0 0 0 0 10 10 10 0 0 0 0-20z" fill="currentColor" stroke="none" />
+      <circle cx="12" cy="7" r="1.7" fill="currentColor" stroke="none" />
+      <circle cx="12" cy="17" r="1.7" fill="#fff" stroke="none" />
     </>
   ),
   ru: (
