@@ -1,7 +1,7 @@
 ---
 title: How others see you
 gist: You know your inner life best. Others may see your behaviour better.
-order: 17
+order: 18
 refs:
   - edmonds
 ---

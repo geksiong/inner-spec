@@ -1,5 +1,6 @@
 import { dims, lenses, level } from '@inner-spec/core';
 import { byId } from '../lib/words.js';
+import { to } from '../lib/paths.js';
 
 const place = (v) => `${50 + v * 45}%`;
 
@@ -32,6 +33,9 @@ export default function DimensionMap({ me: { done, combined } }) {
             That is worth more attention than the agreements. You may act one way and want another, or differ
             between work and home. When does each side show up?
           </p>
+          <a class="link" href={to.topic('disagree')}>
+            When your results disagree
+          </a>
         </div>
       )}
       <p class="small mute">

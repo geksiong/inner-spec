@@ -1,7 +1,7 @@
 ---
 title: Why you are different at work and at home
 gist: You vary from moment to moment more than you might think, in a pattern that is yours.
-order: 16
+order: 17
 refs:
   - whole
 ---

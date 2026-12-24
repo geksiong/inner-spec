@@ -1,7 +1,7 @@
 ---
 title: Using types without misusing them
 gist: A type is something to offer about yourself, not something to pin on someone else.
-order: 19
+order: 20
 refs:
   - mbtiethics
   - discwiki

@@ -113,6 +113,13 @@ function Act({ me: { done, results, combined } }) {
               Your lenses disagree about {d.name.toLowerCase()}. {split[d.id]}
             </p>
           ))}
+          {disagree.length > 0 && (
+            <div>
+              <a class="link" href={to.topic('disagree')}>
+                When your results disagree
+              </a>
+            </div>
+          )}
           <a class="link" href={to.me}>
             See the detail in My spec
           </a>
