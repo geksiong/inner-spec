@@ -5,7 +5,12 @@ order: 13
 refs:
   - roberts
   - hudson
+  - lifespan
 ---
+
+### What happens anyway
+
+A 2022 review combined long-term studies of more than 240,000 people. Emotional stability tended to rise steadily through life. Your place compared with other people settles by about 25, but that does not stop you from changing along with everyone else.
 
 ### What studies find
 

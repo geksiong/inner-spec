@@ -11,13 +11,14 @@ misread:
   - claim: Feeling means emotional.
     answer: How strongly you feel things is closer to sensitivity in the Big Five, and the sixteen types do not measure it.
   - claim: Thinking is for men and Feeling is for women.
-    answer: Upbringing teaches many people to report one or the other. Both kinds are common in everyone.
+    answer: There are many of each among both. On agreeableness, the nearest Big Five trait, women do score higher on average, but the two groups overlap a great deal. An average tells you little about the person in front of you.
 question: When a decision turns out to be fair but hurtful, does it still feel like a good decision?
 refs:
   - jung
   - mbtipref
   - furnham
   - mbtiethics
+  - tenaspects
 ---
 
 ### The real question

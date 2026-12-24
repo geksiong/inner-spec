@@ -38,5 +38,5 @@ export const collections = {
     growth: z.object({ looks: z.string(), try: z.string() }),
   }),
   disc: collection('disc', { misread }),
-  bigFive: collection('big-five', { about: z.string(), misread }),
+  bigFive: collection('big-five', { about: z.string(), misread, refs }),
 };

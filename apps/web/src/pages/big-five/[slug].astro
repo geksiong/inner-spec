@@ -1,7 +1,6 @@
 ---
 import { getEntry } from 'astro:content';
 import { kinds } from '@inner-spec/core';
-import { kindRefs } from '@inner-spec/core/references';
 import Base from '../../layouts/Base.astro';
 import Article from '../../components/Article.astro';
 import Misread from '../../components/Misread.astro';
@@ -44,7 +43,13 @@ const entry = await getEntry('bigFive', Astro.params.slug);
     <Misread items={entry.data.misread} />
     <h2>In depth</h2>
     <Article entry={entry} />
-    <References ids={kindRefs.big5} />
+    <div class="note">
+      <p>
+        The research here describes averages across many people, not any one person. The practical advice is
+        our own.
+      </p>
+    </div>
+    <References ids={entry.data.refs} />
     <Pager items={siblings('big5')} current={code} all={to.kinds('big5')} label="More of this kind" />
   </section>
 </Base>

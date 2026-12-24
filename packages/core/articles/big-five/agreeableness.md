@@ -5,11 +5,38 @@ misread:
     answer: It means less inclined to go along. You may be glad of that person when something is wrong.
   - claim: High agreeableness means weak.
     answer: Kindness and firmness are separate skills.
+refs:
+  - aspects
+  - tenaspects
+  - partners
+  - nice
+  - performance
+  - lifespan
 ---
 
 ### Its two halves
 
 Its two halves are compassion, which is feeling for others, and politeness, which is respecting boundaries and avoiding aggression. You can feel deeply for people and still argue hard.
+
+### What the research links it to
+
+In several large datasets agreeable people earned less, especially men. They also had more satisfying lives, stronger friendships and less stress. The link with performance at work is small. Women score higher than men on average, with a great deal of overlap.
+
+### At work
+
+Higher: you hold the group together, and may agree to things you will regret by Tuesday. "Let me check and tell you tomorrow" is a complete answer. Lower: you say what others are thinking. Say first what you agree with, so that people can hear the rest.
+
+### With people close to you
+
+People with more agreeable partners tend to be more satisfied. That does not mean that you should always give way. If you are high on the scale, an unspoken complaint is not kindness. If you are low, being right about the dishes may cost more than the dishes.
+
+### Under stress
+
+Higher: you may look after everybody else and resent it later. Lower: you may treat a tired person as an opponent. In both cases it helps to say what you need in one plain sentence.
+
+### Ways to grow
+
+To be firmer, turn down one small request this week without giving three reasons. To be warmer, ask a question before you disagree, and wait for the answer. The trait tends to rise a little in early adulthood.
 
 ### Working with differences
 
