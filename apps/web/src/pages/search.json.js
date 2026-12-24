@@ -1,6 +1,16 @@
 /* Everything that can be found, as one small file. Made at build time. */
 import { getCollection } from 'astro:content';
-import { centres, centreText, guides, kinds, lenses, practices, traditions, values } from '@inner-spec/core';
+import {
+  centres,
+  centreText,
+  guides,
+  kinds,
+  lenses,
+  lookalikesOf,
+  practices,
+  traditions,
+  values,
+} from '@inner-spec/core';
 import { FRAMEWORKS, TRADITIONS, TRAITS, idOf, to } from '../lib/paths.js';
 import { byId, inline } from '../lib/words.js';
 
@@ -100,6 +110,7 @@ export async function GET() {
           code,
           prose(kind),
           lens === 'ennea' && centreText[centres[code]],
+          lookalikesOf(lens, code).map((x) => x.text),
           article(entries.find((x) => x.code === code).entry),
         ),
       });

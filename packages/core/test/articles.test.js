@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { articles } from './articles.js';
 import { references, kindRefs } from '../src/data/references.js';
-import { kinds, lenses, traditions, guides, practices } from '../src/index.js';
+import { kinds, lookalikes, lookalikesOf, lenses, traditions, guides, practices } from '../src/index.js';
 
 const all = Object.entries(articles).flatMap(([folder, files]) =>
   Object.entries(files).map(([slug, a]) => ({ at: `${folder}/${slug}`, ...a })),
@@ -55,6 +55,22 @@ test('types and patterns are compared with another of their kind', () => {
     assert.ok(kinds.types[a.data.compare] && a.data.compare.toLowerCase() !== slug, slug);
   for (const [slug, a] of Object.entries(articles.enneagram))
     assert.ok(kinds.ennea[a.data.compare] && a.data.compare !== slug, slug);
+});
+
+test('lookalikes: real types, no pair twice, and something for every type', () => {
+  for (const [lens, folder] of [
+    ['types', 'types'],
+    ['ennea', 'enneagram'],
+  ]) {
+    const seen = lookalikes[lens].map(({ pair }) => [...pair].sort().join(' '));
+    assert.equal(new Set(seen).size, seen.length);
+    for (const { pair } of lookalikes[lens])
+      assert.ok(pair[0] !== pair[1] && pair.every((k) => kinds[lens][k]));
+    for (const code of Object.keys(kinds[lens])) {
+      const { compare } = articles[folder][code.toLowerCase()].data;
+      assert.ok(lookalikesOf(lens, code, compare).length, code);
+    }
+  }
 });
 
 test('enneagram: wings are the neighbours, and every part is there', () => {

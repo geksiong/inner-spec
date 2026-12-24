@@ -12,11 +12,21 @@ refs:
   - hype
   - goyal
   - kabat
+  - satipatthana
+  - buddhamind
 ---
 
 ### The practice
 
 You choose something to pay attention to, such as the breath. Your mind wanders. You notice, and return without scolding yourself. That noticing is the practice, so a wandering mind is not failure.
+
+### Its Buddhist roots
+
+The practice is Buddhist, and very old. An early discourse, the Satipatthana Sutta, describes four things to be mindful of: the body, feelings, the mind, and the objects of the mind. Its purpose was not to have a calmer week. It was the end of suffering, and nirvana.
+
+### How it became secular
+
+In 1979 Jon Kabat-Zinn, a Zen practitioner working at a medical school in Massachusetts, began a stress reduction programme. He kept the meditation and left out the religious setting. That opened the practice to many people who would never have entered a temple. Critics reply that the goal changed on the way, from liberation to feeling better. What we offer here is the secular kind. If you want the rest, a Buddhist teacher is a better guide than an app.
 
 ### How it meets personality
 

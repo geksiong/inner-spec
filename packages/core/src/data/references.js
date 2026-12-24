@@ -589,6 +589,22 @@ export const references = {
     url: 'https://pubmed.ncbi.nlm.nih.gov/24395196/',
     note: '47 trials with 3,515 people. Moderate evidence for anxiety and depression, and no sign it beats other active treatments.',
   },
+  satipatthana: {
+    by: 'Translated by Nyanasatta Thera',
+    title: 'Satipatthana Sutta: The foundations of mindfulness',
+    year: '',
+    kind: 'Original text',
+    url: 'https://accesstoinsight.org/tipitaka/mn/mn.010.nysa.html',
+    note: 'The early Buddhist discourse on the four foundations of mindfulness.',
+  },
+  buddhamind: {
+    by: 'James Flynn, Humanities magazine',
+    title: 'Buddha and mind',
+    year: '2021',
+    kind: 'Commentary',
+    url: 'https://www.neh.gov/article/buddha-and-mind',
+    note: 'How a religious practice became a secular one, and what critics say was lost.',
+  },
   kabat: {
     by: 'Jon Kabat-Zinn',
     title: 'Wherever You Go, There You Are',

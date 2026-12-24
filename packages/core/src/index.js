@@ -5,6 +5,7 @@ export { lenses } from './data/lenses.js';
 export { likert } from './data/questions.js';
 export { axes, map, weights } from './data/mapping.js';
 export { kinds } from './data/kinds.js';
+export { lookalikes, lookalikesOf } from './data/lookalikes.js';
 export { centres, centreText, lines, strainOf } from './data/kinds-enneagram.js';
 export { traditions } from './data/traditions.js';
 export { practices } from './data/practices.js';

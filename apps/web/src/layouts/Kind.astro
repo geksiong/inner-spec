@@ -1,10 +1,11 @@
 ---
 /* The page of one type or style. Slots: before, default (goes on inside the article), after. */
-import { kinds } from '@inner-spec/core';
+import { kinds, lookalikesOf } from '@inner-spec/core';
 import { kindRefs } from '@inner-spec/core/references';
 import Base from './Base.astro';
 import Article from '../components/Article.astro';
 import Facts from '../components/Facts.jsx';
+import Item from '../components/Item.jsx';
 import Pager from '../components/Pager.jsx';
 import References from '../components/References.astro';
 import PickKind from '../islands/PickKind.jsx';
@@ -15,6 +16,7 @@ import { to } from '../lib/paths.js';
 const { lens, code, entry, sources } = Astro.props;
 const kind = kinds[lens][code];
 const compare = entry.data.compare;
+const alike = lookalikesOf(lens, String(code), compare);
 const title =
   { types: `${code}, ${inline(kind.name)}`, ennea: `Type ${code}, ${inline(kind.name)}` }[lens] || kind.name;
 ---
@@ -40,6 +42,22 @@ const title =
         Read about {lens === 'ennea' && 'type '}
         {compare}
       </a>
+    )}
+    {alike.length > 0 && (
+      <>
+        <h2>Also easily confused</h2>
+        <ul class="list">
+          {alike.map(({ other, text }) => (
+            <Item
+              href={to.kind(lens, other)}
+              colour={lens}
+              icon={lens === 'types' ? undefined : other}
+              title={lens === 'types' ? `${code} or ${other}?` : `Type ${code} or type ${other}?`}
+              note={text}
+            />
+          ))}
+        </ul>
+      </>
     )}
     <slot name="after" />
     <div class="note">
