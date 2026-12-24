@@ -1,0 +1,14 @@
+---
+import { guides } from '@inner-spec/core';
+import Shelf from '../../layouts/Shelf.astro';
+import Item from '../../components/Item.jsx';
+import { to } from '../../lib/paths.js';
+---
+
+<Shelf shelf="guides">
+  <ul class="list">
+    {guides.map((t) => (
+      <Item href={to.guide(t.id)} colour={t.id} icon={t.id} title={t.name} note={t.asks} />
+    ))}
+  </ul>
+</Shelf>

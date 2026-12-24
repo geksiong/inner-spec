@@ -1,0 +1,40 @@
+---
+import { references } from '@inner-spec/core/references';
+import Base from '../layouts/Base.astro';
+import ReferenceItem from '../components/ReferenceItem.astro';
+
+const kinds = [
+  ['Original text', 'Original texts'],
+  ['Research', 'Research'],
+  ['Research summary', 'Research summaries'],
+  ['Research tool', 'Research tools'],
+  ['Official source', 'Official sources'],
+  ['School of thought', 'Schools of thought'],
+  ['Scholarly overview', 'Scholarly overviews'],
+  ['Commentary', 'Commentary'],
+  ['Overview', 'Overviews'],
+  ['Book', 'Books'],
+];
+---
+
+<Base title="All references" tab="library">
+  <section class="pad">
+    <h1>All references</h1>
+    <p>
+      Read the original texts and research where you can. Official and school sources explain a framework
+      well, but they also have an interest in it.
+    </p>
+    {kinds.map(([kind, title]) => (
+      <>
+        <h2>{title}</h2>
+        <ul class="refs">
+          {Object.values(references)
+            .filter((r) => r.kind === kind)
+            .map((source) => (
+              <ReferenceItem source={source} />
+            ))}
+        </ul>
+      </>
+    ))}
+  </section>
+</Base>

@@ -1,0 +1,41 @@
+---
+import { practices, traditions } from '@inner-spec/core';
+import Base from '../../layouts/Base.astro';
+import References from '../../components/References.astro';
+import PracticeNotes from '../../islands/PracticeNotes.jsx';
+import PracticeTimer from '../../islands/PracticeTimer.jsx';
+import { to } from '../../lib/paths.js';
+
+export const getStaticPaths = () =>
+  practices.map((practice) => ({ params: { slug: practice.id }, props: { practice } }));
+const { practice } = Astro.props;
+const tradition = traditions.find((t) => t.id === practice.way);
+---
+
+<Base title={practice.name} description={practice.idea} tab="practice">
+  <section class={`field ${tradition.id}`}>
+    <div class="pad">
+      <h1>{practice.name}</h1>
+      <p>{practice.idea}</p>
+      {practice.src && <p class="small">{practice.src}</p>}
+      <PracticeTimer client:load mins={practice.mins} breath={!!practice.breath} />
+    </div>
+  </section>
+  <section class="pad">
+    <h2>How</h2>
+    <ol class="steps">
+      {practice.steps.map((s) => (
+        <li>{s}</li>
+      ))}
+    </ol>
+    <PracticeNotes client:only="preact" id={practice.id} />
+    <p class="small mute">
+      If sitting quietly makes you feel worse, stop. Open your eyes, move around, or talk to someone you
+      trust.
+    </p>
+    {practice.refs?.length > 0 && <References ids={practice.refs} />}
+    <a class="link" href={to.tradition(tradition.id)}>
+      More about {tradition.name}
+    </a>
+  </section>
+</Base>

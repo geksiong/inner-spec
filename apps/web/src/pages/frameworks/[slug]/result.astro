@@ -1,0 +1,12 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Result from '../../../islands/Result.jsx';
+import { frameworkPaths } from '../../../lib/frameworks.js';
+
+export const getStaticPaths = frameworkPaths;
+const { lens } = Astro.props;
+---
+
+<Base title={`${lens.name}, your result`} tab="lenses">
+  <Result client:only="preact" lens={lens.id} mins={lens.mins} limits={lens.limits} />
+</Base>

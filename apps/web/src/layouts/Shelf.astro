@@ -1,0 +1,18 @@
+---
+/* A page that lists everything of one kind */
+import Base from './Base.astro';
+import { intro } from '../lib/shelfText.js';
+import { to } from '../lib/paths.js';
+const [title, text] = intro[Astro.props.shelf];
+---
+
+<Base title={title} description={text} tab="library">
+  <section class="pad">
+    <a class="link" href={to.library}>
+      Library
+    </a>
+    <h1>{title}</h1>
+    <p>{text}</p>
+    <slot />
+  </section>
+</Base>

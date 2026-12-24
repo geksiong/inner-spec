@@ -1,0 +1,13 @@
+---
+/* ids: from references.js. more: sources that belong to this page only. */
+import { references } from '@inner-spec/core/references';
+import ReferenceItem from './ReferenceItem.astro';
+const { ids = [], more = [] } = Astro.props;
+---
+
+<h2>References</h2>
+<ul class="refs">
+  {[...more, ...ids.map((id) => references[id])].map((source) => (
+    <ReferenceItem source={source} />
+  ))}
+</ul>

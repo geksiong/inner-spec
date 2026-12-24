@@ -1,0 +1,54 @@
+---
+/* The page of one type or style. Slots: before, default (goes on inside the article), after. */
+import { kinds } from '@inner-spec/core';
+import { kindRefs } from '@inner-spec/core/references';
+import Base from './Base.astro';
+import Article from '../components/Article.astro';
+import Facts from '../components/Facts.jsx';
+import Pager from '../components/Pager.jsx';
+import References from '../components/References.astro';
+import PickKind from '../islands/PickKind.jsx';
+import { siblings } from '../lib/kinds.js';
+import { inline } from '../lib/words.js';
+import { to } from '../lib/paths.js';
+
+const { lens, code, entry, sources } = Astro.props;
+const kind = kinds[lens][code];
+const compare = entry.data.compare;
+const title =
+  { types: `${code}, ${inline(kind.name)}`, ennea: `Type ${code}, ${inline(kind.name)}` }[lens] || kind.name;
+---
+
+<Base title={title} description={kind.gist} tab="library">
+  <section class={`field ${lens}`}>
+    <div class="pad">
+      <p class="code">{code}</p>
+      <h1>{kind.name}</h1>
+      <p>{kind.gist}</p>
+      <PickKind client:load lens={lens} code={code} />
+    </div>
+  </section>
+  <section class="pad">
+    <Facts kind={kind} />
+    <slot name="before" />
+    <h2>In depth</h2>
+    <Article entry={entry}>
+      <slot />
+    </Article>
+    {compare && (
+      <a class="link" href={to.kind(lens, compare)}>
+        Read about {lens === 'ennea' && 'type '}
+        {compare}
+      </a>
+    )}
+    <slot name="after" />
+    <div class="note">
+      <p>
+        This is a traditional portrait in our own words, not a research finding. Keep what fits.
+        <a href={to.topic('accurate')}>Why descriptions feel accurate</a>
+      </p>
+    </div>
+    <References ids={kindRefs[lens]} more={sources} />
+    <Pager items={siblings(lens)} current={code} all={to.kinds(lens)} label="More of this kind" />
+  </section>
+</Base>

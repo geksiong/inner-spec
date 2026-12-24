@@ -1,0 +1,87 @@
+---
+import '../styles/tokens.css';
+import '../styles/fonts.css';
+import '../styles/base.css';
+import '../styles/layout.css';
+import '../styles/components.css';
+import '../styles/figures.css';
+import '../styles/quiz.css';
+import Icon from '../components/Icon.jsx';
+import figtree from '../fonts/figtree-latin-wght-normal.woff2?url';
+import gabarito from '../fonts/gabarito-latin-wght-normal.woff2?url';
+import { file, to } from '../lib/paths.js';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Which tab is lit */
+  tab?: string;
+  /** Hides the tabs, for questions */
+  focus?: boolean;
+}
+
+const {
+  title,
+  description = 'Look at yourself through several popular frameworks, and work better with others. A free resource by Gek Siong.',
+  tab,
+  focus = false,
+} = Astro.props;
+
+const tabs = [
+  { id: 'today', name: 'Today', href: to.home },
+  { id: 'lenses', name: 'Lenses', href: to.lenses },
+  { id: 'library', name: 'Library', href: to.library },
+  { id: 'others', name: 'Others', href: to.others },
+  { id: 'practice', name: 'Practice', href: to.practices },
+  { id: 'me', name: 'My spec', href: to.me },
+];
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>{title ? `${title} | Inner spec` : 'Inner spec'}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Gek Siong" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#161518" media="(prefers-color-scheme: dark)" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {[figtree, gabarito].map((font) => (
+      <link rel="preload" as="font" type="font/woff2" href={font} crossorigin />
+    ))}
+    <link rel="manifest" href={file('manifest.webmanifest')} />
+    <link rel="icon" href={file('icons/icon-192.png')} />
+    <link rel="apple-touch-icon" href={file('icons/apple-touch-icon.png')} />
+  </head>
+  <body class:list={{ focus }} data-worker={file('sw.js')}>
+    <header class="top">
+      <a class="mark" href={to.home}>
+        <i class="ennea"></i>
+        <i class="types"></i>Inner spec
+      </a>
+      <a href={to.about}>About</a>
+    </header>
+    <nav class="tabs" aria-label="Main">
+      {tabs.map((t) => (
+        <a href={t.href} aria-current={t.id === tab ? 'page' : undefined}>
+          <Icon id={t.id} />
+          {t.name}
+        </a>
+      ))}
+    </nav>
+    <main id="main">
+      <slot />
+    </main>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script>
+      import { showPendingToast } from '../lib/toast.js';
+      import { keepOffline } from '../lib/offline.js';
+      showPendingToast();
+      keepOffline(document.body.dataset.worker);
+    </script>
+  </body>
+</html>

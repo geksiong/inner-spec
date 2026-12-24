@@ -1,0 +1,47 @@
+---
+/* The four letters of one type, each with what it does not mean, linked to its article */
+import { functionsOf } from '@inner-spec/core';
+import Item from './Item.jsx';
+import { to } from '../lib/paths.js';
+
+const { code } = Astro.props;
+const [energy, seeing, deciding, outside] = code;
+const [leading] = functionsOf(code)[0].split(' ').slice(1);
+const settled = outside === 'J';
+
+/* For introverts the leading function is the one they do not show, so J and P can feel wrong from the inside */
+const inside =
+  energy === 'I'
+    ? ` Inside, ${code} leads with ${leading}, a ${/thinking|feeling/.test(leading) ? 'judging' : 'perceiving'} process, so it may feel ${settled ? 'less settled than it looks' : 'more exacting than it looks'}.`
+    : '';
+
+const meaning = {
+  I: ['Introversion', 'Attention turns inward first. Not the same as shy.'],
+  E: ['Extraversion', 'Attention turns outward first. Not the same as confident.'],
+  N: ['Intuition', 'Trusts patterns and meanings first. Not a sign of being cleverer.'],
+  S: ['Sensing', 'Trusts what can be observed first. Not a lack of imagination.'],
+  T: ['Thinking', 'Weighs what is consistent first. Not a lack of feeling.'],
+  F: ['Feeling', 'Weighs what matters to people first. Not a lack of reason.'],
+  J: ['Judging', `Shows the world conclusions. Not the same as judgemental or tidy.${inside}`],
+  P: ['Perceiving', `Shows the world openness. Not the same as messy or undecided.${inside}`],
+};
+const letters = [
+  [energy, 'energy'],
+  [seeing, 'sensing'],
+  [deciding, 'thinking'],
+  [outside, 'judging'],
+];
+---
+
+<h2>What the letters say</h2>
+<ul class="list">
+  {letters.map(([letter, topic]) => (
+    <Item
+      href={to.topic(topic)}
+      colour="types"
+      icon={letter}
+      title={meaning[letter][0]}
+      note={meaning[letter][1]}
+    />
+  ))}
+</ul>

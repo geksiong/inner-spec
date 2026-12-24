@@ -1,0 +1,64 @@
+---
+import { pull, values } from '@inner-spec/core';
+import Base from '../../layouts/Base.astro';
+import Pager from '../../components/Pager.jsx';
+import References from '../../components/References.astro';
+import { YourValue } from '../../islands/Mine.jsx';
+import { to } from '../../lib/paths.js';
+
+export const getStaticPaths = () => values.map((value) => ({ params: { slug: value.id }, props: { value } }));
+const { value } = Astro.props;
+const i = values.indexOf(value);
+const at = (steps) => values[(i + steps + values.length) % values.length];
+const [before, after, across] = [at(-1), at(1), at(5)];
+const both = pull[`${value.id} ${across.id}`] || pull[`${across.id} ${value.id}`];
+---
+
+<Base title={value.name} description={value.gist} tab="library">
+  <section class="field values">
+    <div class="pad">
+      <h1>{value.name}</h1>
+      <p class="lead">{value.gist}</p>
+      <div class="row">
+        <YourValue client:load id={value.id} />
+        <a class="btn alt" href={to.values}>
+          All ten values
+        </a>
+      </div>
+    </div>
+  </section>
+  <section class="pad">
+    <div class="write">
+      <h3>When it leads</h3>
+      <p>{value.looks}</p>
+      <h3>When it is overdone</h3>
+      <p>{value.over}</p>
+      <h3>Working with someone who holds it</h3>
+      <p>{value.others}</p>
+    </div>
+    <h2>On the circle</h2>
+    <p>
+      It sits between <a href={to.value(before.id)}>{before.name.toLowerCase()}</a> and{' '}
+      <a href={to.value(after.id)}>{after.name.toLowerCase()}</a>, which usually go along with it. Across from
+      it is <a href={to.value(across.id)}>{across.name.toLowerCase()}</a>.
+    </p>
+    <h3>If you hold both ends</h3>
+    <p>{both}</p>
+    <div class="note">
+      <h3>A small step</h3>
+      <p>{value.step}</p>
+      <h3>A question to try</h3>
+      <p class="lead">{value.ask}</p>
+    </div>
+    <p class="small mute">
+      Schwartz calls this value {value.formal.toLowerCase()}. The definition follows his. The rest is our own.
+    </p>
+    <References ids={['schwartz']} />
+    <Pager
+      items={values.map((v) => ({ id: v.id, label: v.name, href: to.value(v.id) }))}
+      current={value.id}
+      all={to.values}
+      label="More values"
+    />
+  </section>
+</Base>

@@ -1,0 +1,21 @@
+---
+/* A guide beyond personality. hero="own" when the interactive part draws its own heading. */
+import { guides } from '@inner-spec/core';
+import Base from './Base.astro';
+import Depth from '../components/Depth.astro';
+const { guide: id, hero } = Astro.props;
+const guide = guides.find((g) => g.id === id);
+---
+
+<Base title={guide.name} description={guide.gist} tab="lenses">
+  {hero !== 'own' && (
+    <section class={`field ${id}`}>
+      <div class="pad">
+        <h1>{guide.name}</h1>
+        <p class="lead">{guide.gist}</p>
+      </div>
+    </section>
+  )}
+  <slot />
+  <Depth guide={id} />
+</Base>

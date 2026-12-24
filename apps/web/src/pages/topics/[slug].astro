@@ -1,0 +1,54 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Article from '../../components/Article.astro';
+import Misread from '../../components/Misread.astro';
+import References from '../../components/References.astro';
+import { YourFigure } from '../../islands/Mine.jsx';
+import { to } from '../../lib/paths.js';
+
+export async function getStaticPaths() {
+  const topics = (await getCollection('topics')).sort((a, b) => a.data.order - b.data.order);
+  return topics.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, next: topics[(i + 1) % topics.length] },
+  }));
+}
+const { entry, next } = Astro.props;
+const { title, gist, framework, misread, question, refs } = entry.data;
+---
+
+<Base title={title} description={gist} tab="library">
+  <section class={`field ${framework || 'stoic'}`}>
+    <div class="pad">
+      <h1>{title}</h1>
+      <p class="lead">{gist}</p>
+    </div>
+  </section>
+  <section class="pad">
+    {['wings', 'lines'].includes(entry.id) && <YourFigure client:load />}
+    <Misread items={misread} />
+    {misread && <h2>In depth</h2>}
+    <Article entry={entry} />
+    {question && (
+      <div class="note">
+        <h3>A question to try</h3>
+        <p class="lead">{question}</p>
+      </div>
+    )}
+    {entry.id === 'ikigai' && (
+      <a class="btn" href={to.guide('joys')}>
+        Try the small version, 5 min
+      </a>
+    )}
+    <References ids={refs} />
+    <div class="row">
+      <a class="btn" href={to.topic(next.id)}>
+        Next: {next.data.title}
+      </a>
+      <a class="btn alt" href={to.library}>
+        Library
+      </a>
+    </div>
+  </section>
+</Base>

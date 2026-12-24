@@ -1,0 +1,13 @@
+---
+import { getEntry } from 'astro:content';
+import Kind from '../../layouts/Kind.astro';
+import Misread from '../../components/Misread.astro';
+import { kindPaths } from '../../lib/kinds.js';
+
+export const getStaticPaths = kindPaths('disc');
+const entry = await getEntry('disc', Astro.params.slug);
+---
+
+<Kind lens="disc" code={Astro.props.code} entry={entry}>
+  <Misread slot="before" items={entry.data.misread} />
+</Kind>

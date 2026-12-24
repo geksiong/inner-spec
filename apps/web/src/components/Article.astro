@@ -1,0 +1,11 @@
+---
+/* The body of one Markdown article. Anything in the slot follows as further sections. */
+import { render } from 'astro:content';
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<div class="write">
+  <Content />
+  <slot />
+</div>

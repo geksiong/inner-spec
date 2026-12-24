@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import PracticeBrowser from '../../islands/PracticeBrowser.jsx';
+---
+
+<Base title="Short practices" tab="practice">
+  <section class="pad">
+    <h1>Short practices</h1>
+    <PracticeBrowser client:load />
+  </section>
+</Base>

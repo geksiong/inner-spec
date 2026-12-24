@@ -1,0 +1,30 @@
+---
+import { second } from '@inner-spec/core';
+import Guide from '../../layouts/Guide.astro';
+import StoryPrompts from '../../islands/StoryPrompts.jsx';
+import { to } from '../../lib/paths.js';
+---
+
+<Guide guide="story">
+  <section class="pad">
+    <h2>Write a short version</h2>
+    <p>
+      A few lines each is plenty. Skip anything, in any order. It saves as you type, so you can come back.
+    </p>
+    <StoryPrompts client:only="preact" />
+    <p class="small mute">
+      What you write stays on this page. It is not added to My spec or to your copied profile. Only a full
+      backup includes it.
+    </p>
+    <h2>Then read it again</h2>
+    <p>Leave it for a day if you can. Then try one of these.</p>
+    <ul>
+      {second.map((q) => (
+        <li>{q}</li>
+      ))}
+    </ul>
+    <a class="btn alt" href={to.practice('who')}>
+      Set the story down: a Zen practice
+    </a>
+  </section>
+</Guide>

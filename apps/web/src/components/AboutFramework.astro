@@ -1,0 +1,15 @@
+---
+/* The end of a list of types: articles, and the way to the framework itself */
+import { lenses } from '@inner-spec/core';
+import TopicList from './TopicList.astro';
+import { to } from '../lib/paths.js';
+const lens = lenses.find((l) => l.id === Astro.props.lens);
+---
+
+<h2>Read further</h2>
+<TopicList framework={lens.id} />
+<h2>About the framework</h2>
+<p>{lens.gist}</p>
+<a class="btn alt" href={to.framework(lens.id)}>
+  Read about {lens.name}
+</a>

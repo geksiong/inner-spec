@@ -1,0 +1,21 @@
+---
+import { getEntry } from 'astro:content';
+import Kind from '../../layouts/Kind.astro';
+import EnneagramDepth from '../../components/EnneagramDepth.astro';
+import { kindPaths } from '../../lib/kinds.js';
+
+export const getStaticPaths = kindPaths('ennea');
+const { code } = Astro.props;
+const entry = await getEntry('enneagram', Astro.params.slug);
+const theirPage = {
+  by: 'The Enneagram Institute',
+  title: `Type ${code}`,
+  kind: 'School of thought',
+  url: `https://www.enneagraminstitute.com/type-${code}`,
+  note: 'Their full description. They may use a different name for this type.',
+};
+---
+
+<Kind lens="ennea" code={code} entry={entry} sources={[theirPage]}>
+  <EnneagramDepth slot="after" code={code} data={entry.data} />
+</Kind>

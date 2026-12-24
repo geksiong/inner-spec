@@ -1,0 +1,15 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Quiz from '../../../islands/Quiz.jsx';
+import { frameworkPaths } from '../../../lib/frameworks.js';
+
+export const getStaticPaths = frameworkPaths;
+const { lens } = Astro.props;
+---
+
+<Base title={`${lens.name}, questions`} focus>
+  <Quiz client:only="preact" lens={lens.id} />
+  <noscript>
+    <p class="pad">The questions need JavaScript, because your answers never leave this browser.</p>
+  </noscript>
+</Base>

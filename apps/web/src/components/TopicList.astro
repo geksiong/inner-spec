@@ -1,0 +1,16 @@
+---
+/* The articles about one framework, or about personality in general when there is none */
+import { getCollection } from 'astro:content';
+import Item from './Item.jsx';
+import { to } from '../lib/paths.js';
+const { framework } = Astro.props;
+const topics = (await getCollection('topics', (t) => t.data.framework === framework)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<ul class="list">
+  {topics.map((t) => (
+    <Item href={to.topic(t.id)} colour={framework} icon={framework} title={t.data.title} note={t.data.gist} />
+  ))}
+</ul>

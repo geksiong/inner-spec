@@ -1,0 +1,40 @@
+---
+import { getEntry } from 'astro:content';
+import { practices, traditions } from '@inner-spec/core';
+import Base from '../../layouts/Base.astro';
+import Article from '../../components/Article.astro';
+import { PracticeList } from '../../components/Lists.jsx';
+import Misread from '../../components/Misread.astro';
+import References from '../../components/References.astro';
+import { TRADITIONS } from '../../lib/paths.js';
+
+export const getStaticPaths = () =>
+  traditions.map((tradition) => ({ params: { slug: TRADITIONS[tradition.id] }, props: { tradition } }));
+const { tradition } = Astro.props;
+const entry = await getEntry('traditions', Astro.params.slug);
+---
+
+<Base title={tradition.name} description={tradition.gist} tab="lenses">
+  <section class={`field ${tradition.id}`}>
+    <div class="pad">
+      <h1>{tradition.name}</h1>
+      <p class="asks">{tradition.asks}</p>
+      <p>{tradition.gist}</p>
+    </div>
+  </section>
+  <section class="pad">
+    <h2>What it says about the self</h2>
+    <p>{tradition.self}</p>
+    <h2>Where it comes from</h2>
+    <p>{tradition.root}</p>
+    <Misread items={entry.data.misread} />
+    <h2>In depth</h2>
+    <Article entry={entry} />
+    <h2>Try it</h2>
+    <PracticeList only={practices.filter((p) => p.way === tradition.id)} />
+    <p class="small mute">
+      These are short, simplified ways in. Each tradition goes much deeper than an app can.
+    </p>
+    <References ids={entry.data.refs} />
+  </section>
+</Base>

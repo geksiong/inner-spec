@@ -1,0 +1,14 @@
+---
+import { traditions } from '@inner-spec/core';
+import Shelf from '../../layouts/Shelf.astro';
+import Item from '../../components/Item.jsx';
+import { to } from '../../lib/paths.js';
+---
+
+<Shelf shelf="traditions">
+  <ul class="list">
+    {traditions.map((t) => (
+      <Item href={to.tradition(t.id)} colour={t.id} icon={t.id} title={t.name} note={t.asks} />
+    ))}
+  </ul>
+</Shelf>

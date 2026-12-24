@@ -1,0 +1,68 @@
+---
+/* How a type may form, its wings, and where it goes under pressure and at ease */
+import { kinds, lines } from '@inner-spec/core';
+import EnneagramFigure from './EnneagramFigure.jsx';
+import { YourWing } from '../islands/Mine.jsx';
+import { inline } from '../lib/words.js';
+import { to } from '../lib/paths.js';
+
+const { code, data } = Astro.props;
+const [pressure, ease] = lines[code];
+const wings = Object.entries(data.wings).map(([key, text]) => ({ type: key.slice(1), text }));
+const nameOf = (type) => inline(kinds.ennea[type].name);
+---
+
+<h2>How it may form</h2>
+<p>{data.origin}</p>
+<div class="note">
+  <h3>What it needed to hear</h3>
+  <p class="lead">{data.heard}</p>
+</div>
+<p class="small mute">
+  This is the tradition's story, not an established cause. <a href={to.topic('origins')}>How types form</a>
+</p>
+<h2>Wings and lines</h2>
+<p>Tap a number to read about that type.</p>
+<EnneagramFigure type={code} />
+<h3>The two wings</h3>
+<YourWing client:load type={code} wings={wings.map((w) => w.type)} />
+<div class="write">
+  {wings.map((w) => (
+    <>
+      <h3>
+        {code}w{w.type}, closer to {nameOf(w.type)}
+      </h3>
+      <p>{w.text}</p>
+    </>
+  ))}
+</div>
+<a class="link" href={to.topic('wings')}>
+  More about wings
+</a>
+<div class="two">
+  <div class="note">
+    <h3>Under pressure, toward {pressure}</h3>
+    <p>{data.stress.looks}</p>
+    <p>
+      <b>What helps:</b> {data.stress.helps}
+    </p>
+    <a class="link" href={to.kind('ennea', pressure)}>
+      Type {pressure}, {nameOf(pressure)}
+    </a>
+  </div>
+  <div class="note">
+    <h3>At ease and growing, toward {ease}</h3>
+    <p>{data.growth.looks}</p>
+    <p>
+      <b>Try:</b> {data.growth.try}
+    </p>
+    <a class="link" href={to.kind('ennea', ease)}>
+      Type {ease}, {nameOf(ease)}
+    </a>
+  </div>
+</div>
+<p class="small mute">
+  The few studies that tested wings and lines did not support them. Keep them if they help you notice
+  something.
+  <a href={to.topic('lines')}>More about the lines</a>
+</p>

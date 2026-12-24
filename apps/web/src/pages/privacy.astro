@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import { to } from '../lib/paths.js';
+---
+
+<Base title="Privacy">
+  <section class="pad">
+    <h1>Privacy</h1>
+    <p class="lead">What you write here is yours. It stays in your browser, and the author cannot see it.</p>
+    <h2>What is saved</h2>
+    <p>
+      Your answers, notes, saved people and anything you write in the guides. They are saved in this browser,
+      on this device only. There is no account, and nothing you write is sent anywhere. Clearing your browsing
+      data deletes it.
+    </p>
+    <h2>What is collected</h2>
+    <p>
+      Nothing, by this app. It has no accounts, cookies, analytics or advertising, and it loads nothing from
+      other companies.
+    </p>
+    <p>
+      The site is hosted on GitHub Pages. GitHub records the IP address of visitors for security. That is
+      covered by{' '}
+      <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">
+        GitHub's privacy statement
+      </a>
+      , and the author does not receive it.
+    </p>
+    <h2>What to look after yourself</h2>
+    <ul>
+      <li>Anyone who can use this browser can read what you have written.</li>
+      <li>
+        A backup holds everything, including private pages, and is not encrypted. Keep it somewhere safe.
+      </li>
+      <li>When you write about other people, use a nickname.</li>
+      <li>Links to references open other websites, which have their own rules.</li>
+    </ul>
+    <h2>Deleting it</h2>
+    <p>
+      Go to <a href={to.me}>My spec</a>, scroll to "Share or delete" and choose "Delete everything". Clearing
+      the data for this site in your browser does the same. Any backup you saved elsewhere has to be deleted
+      there.
+    </p>
+    <p class="small mute">Last updated 24 December 2026.</p>
+  </section>
+</Base>

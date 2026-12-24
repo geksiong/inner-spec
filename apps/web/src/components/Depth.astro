@@ -1,0 +1,15 @@
+---
+/* The lower half of a guide: misreadings, the article and its sources */
+import { getEntry } from 'astro:content';
+import Misread from './Misread.astro';
+import Article from './Article.astro';
+import References from './References.astro';
+const entry = await getEntry('guides', Astro.props.guide);
+---
+
+<section class="pad more">
+  <Misread items={entry.data.misread} />
+  <h2>In depth</h2>
+  <Article entry={entry} />
+  <References ids={entry.data.refs} />
+</section>

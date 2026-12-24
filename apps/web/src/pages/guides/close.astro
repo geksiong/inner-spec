@@ -1,0 +1,8 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import ClosenessGuide from '../../islands/ClosenessGuide.jsx';
+---
+
+<Guide guide="close">
+  <ClosenessGuide client:only="preact" />
+</Guide>

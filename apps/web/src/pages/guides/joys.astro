@@ -1,0 +1,18 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import JoysGuide from '../../islands/JoysGuide.jsx';
+import { to } from '../../lib/paths.js';
+---
+
+<Guide guide="joys">
+  <JoysGuide client:only="preact" />
+  <section class="pad more">
+    <div class="note">
+      <h3>Is this ikigai?</h3>
+      <p>It is close to the everyday sense of the word, and a long way from the four circles.</p>
+      <a class="link" href={to.topic('ikigai')}>
+        What ikigai really means
+      </a>
+    </div>
+  </section>
+</Guide>

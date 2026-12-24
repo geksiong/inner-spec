@@ -1,0 +1,90 @@
+.focus .tabs {
+  display: none;
+}
+body.focus {
+  padding-bottom: 0;
+}
+.quiz {
+  min-height: calc(100dvh - 56px);
+  display: flex;
+  flex-direction: column;
+  padding: 10px 20px calc(28px + var(--safe-bottom));
+}
+.quiz > * {
+  width: 100%;
+  max-width: 600px;
+  margin-inline: auto;
+}
+.quiz .head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.quiz .head .link {
+  font-size: 15px;
+}
+.quiz h1 {
+  font-size: clamp(27px, 7.4vw, 38px);
+  line-height: 1.14;
+  margin-block: auto;
+  padding-block: 22px;
+}
+.bar {
+  height: 6px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--on) 28%, transparent);
+  margin-top: 6px;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--on);
+  transition: width 0.25s;
+}
+.opts {
+  display: grid;
+  gap: 9px;
+}
+.opts button {
+  min-height: 54px;
+  border-radius: 16px;
+  border: 2px solid color-mix(in srgb, var(--on) 50%, transparent);
+  background: transparent;
+  color: var(--on);
+  font-weight: 600;
+  text-align: left;
+  padding: 10px 18px;
+}
+.opts button.end {
+  min-height: 84px;
+  font: 600 20px/1.2 var(--display);
+  background: color-mix(in srgb, var(--on) 13%, transparent);
+}
+.opts button[aria-pressed='true'] {
+  background: var(--on);
+  color: var(--c);
+  border-color: var(--on);
+}
+@media (hover: hover) {
+  .opts button:hover {
+    border-color: var(--on);
+  }
+}
+.rank {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 76px 76px;
+  gap: 9px 8px;
+  align-items: center;
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--on);
+}
+.values .rank {
+  font-size: 17px;
+}
+.rank button {
+  padding: 8px 0;
+  text-align: center;
+  font-size: 15px;
+}

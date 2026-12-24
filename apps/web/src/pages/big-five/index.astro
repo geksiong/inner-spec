@@ -1,0 +1,28 @@
+---
+import { getEntry } from 'astro:content';
+import { kinds } from '@inner-spec/core';
+import Shelf from '../../layouts/Shelf.astro';
+import AboutFramework from '../../components/AboutFramework.astro';
+import Item from '../../components/Item.jsx';
+import { TRAITS, to } from '../../lib/paths.js';
+
+const firstSentence = (text) => `${text.split('. ')[0]}.`;
+const traits = await Promise.all(
+  [...'OCEAN'].map(async (code) => ({ code, about: (await getEntry('bigFive', TRAITS[code])).data.about })),
+);
+---
+
+<Shelf shelf="big5">
+  <ul class="list">
+    {traits.map(({ code, about }) => (
+      <Item
+        href={to.kind('big5', code)}
+        colour="big5"
+        icon={code}
+        title={kinds.big5[code].name}
+        note={firstSentence(about)}
+      />
+    ))}
+  </ul>
+  <AboutFramework lens="big5" />
+</Shelf>

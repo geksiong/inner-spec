@@ -1,0 +1,253 @@
+/* The Enneagram figure */
+.figure {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  margin-inline: auto;
+}
+.figure a {
+  text-decoration: none;
+}
+.figure .ring,
+.figure .thin {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 2;
+}
+.figure .press {
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-dasharray: 3 8;
+  stroke-linecap: round;
+}
+.figure .ease {
+  stroke: var(--c);
+  stroke-width: 5;
+}
+.figure .hit {
+  fill: transparent;
+}
+.figure .dot {
+  fill: var(--bg);
+  stroke: var(--line);
+  stroke-width: 2;
+}
+.figure .on {
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.figure .me {
+  fill: var(--c);
+  stroke: none;
+}
+.figure text {
+  font: 600 17px var(--display);
+  fill: var(--ink);
+}
+.figure .num {
+  text-anchor: middle;
+}
+.figure .num.me {
+  fill: var(--on);
+}
+.figure .role {
+  font: 600 15px var(--text);
+}
+
+/* The circle of values */
+.wheel {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  margin-inline: auto;
+}
+.wheel a {
+  text-decoration: none;
+}
+.wheel circle {
+  fill: var(--soft);
+}
+.wheel path {
+  fill: var(--c);
+  opacity: 0.3;
+}
+.wheel .on path {
+  opacity: 1;
+}
+.wheel text {
+  font: 500 21px var(--text);
+  fill: var(--ink);
+}
+.wheel .on text {
+  font-weight: 700;
+}
+
+/* Home: one moment seen through a big lens */
+.scope {
+  overflow: hidden;
+  padding: 12px 20px 26px;
+  max-width: 760px;
+  margin-inline: auto;
+}
+.scope h1 {
+  margin-bottom: 12px;
+}
+.glass {
+  position: relative;
+  margin: 14px 0 0 -20px;
+  height: min(100vw, 460px);
+  width: min(100vw, 460px);
+  display: grid;
+  align-content: center;
+  padding: 20px 38px 44px 40px;
+  color: var(--on);
+  isolation: isolate;
+}
+.glass::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--c);
+  transition: background 0.35s;
+}
+.glass p {
+  font-size: 20px;
+  line-height: 1.35;
+  font-weight: 500;
+  max-width: 21em;
+}
+.glass .big {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+.glass a {
+  margin-top: 8px;
+}
+.dots {
+  display: flex;
+  padding: 12px 0 6px 6px;
+  position: relative;
+  margin-top: -52px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.dots button {
+  flex: none;
+  width: clamp(44px, calc((100vw + 80px) / 10), 60px);
+  aspect-ratio: 1;
+  padding: 0;
+  margin-right: -14px;
+  border-radius: 50%;
+  border: 3px solid var(--bg);
+  background: var(--c);
+  color: var(--on);
+  font: 600 18px var(--display);
+  display: grid;
+  place-items: center;
+}
+.dots button[aria-pressed='true'] {
+  transform: translateY(-5px);
+  box-shadow: 0 0 0 3px var(--ink);
+  z-index: 1;
+  position: relative;
+}
+@media (max-width: 420px) {
+  .glass {
+    padding: 24px 40px 44px 48px;
+  }
+  .glass p {
+    font-size: 18px;
+  }
+  .glass .big {
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+}
+@media (min-width: 900px) {
+  .scope {
+    max-width: 820px;
+  }
+  .glass {
+    height: 500px;
+    width: 500px;
+    padding-inline: 52px 44px;
+  }
+  .glass p {
+    font-size: 22px;
+  }
+}
+
+/* Practice: the breathing circle */
+.field .breath {
+  width: min(64vw, 260px);
+  aspect-ratio: 1;
+  margin: 26px auto;
+  display: grid;
+  place-items: center;
+  position: relative;
+  text-align: center;
+}
+.breath::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--on);
+  opacity: 0.2;
+}
+.breath.go::before {
+  transform: scale(0.62);
+  animation: breath 10s ease-in-out infinite;
+}
+@keyframes breath {
+  0%,
+  100% {
+    transform: scale(0.62);
+  }
+  40% {
+    transform: scale(1);
+  }
+}
+.breath .big {
+  font-size: 30px;
+}
+.breath + .row {
+  justify-content: center;
+}
+
+/* Putting it together */
+.path {
+  display: grid;
+  gap: 44px;
+  margin-top: 10px;
+}
+.path > section > * + * {
+  margin-top: 12px;
+}
+.path > section > .reading {
+  margin-top: 24px;
+}
+.path > section > .list {
+  margin-top: 6px;
+}
+.path > section > h3 {
+  margin-top: 24px;
+}
+.path > section > h3 + p {
+  margin-top: 5px;
+}
+.path h2 {
+  font-size: 28px;
+}
+.path .who {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.path .who .orb {
+  width: 44px;
+  height: 44px;
+  font-size: 18px;
+}

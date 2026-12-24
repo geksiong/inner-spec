@@ -1,0 +1,8 @@
+---
+import Guide from '../../../layouts/Guide.astro';
+import ValuesGuide from '../../../islands/ValuesGuide.jsx';
+---
+
+<Guide guide="values" hero="own">
+  <ValuesGuide client:only="preact" />
+</Guide>

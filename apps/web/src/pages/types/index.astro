@@ -1,0 +1,10 @@
+---
+import Shelf from '../../layouts/Shelf.astro';
+import AboutFramework from '../../components/AboutFramework.astro';
+import KindBrowser from '../../islands/KindBrowser.jsx';
+---
+
+<Shelf shelf="types">
+  <KindBrowser client:load lens="types" />
+  <AboutFramework lens="types" />
+</Shelf>

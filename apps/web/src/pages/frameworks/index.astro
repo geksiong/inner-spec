@@ -1,0 +1,14 @@
+---
+import { lenses } from '@inner-spec/core';
+import Shelf from '../../layouts/Shelf.astro';
+import Item from '../../components/Item.jsx';
+import { to } from '../../lib/paths.js';
+---
+
+<Shelf shelf="frameworks">
+  <ul class="list">
+    {lenses.map((t) => (
+      <Item href={to.framework(t.id)} colour={t.id} icon={t.id} title={t.name} note={t.asks} />
+    ))}
+  </ul>
+</Shelf>

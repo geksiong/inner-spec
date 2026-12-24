@@ -1,0 +1,16 @@
+{
+  "name": "@inner-spec/core",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Inner spec model: questions, scoring, connections between frameworks, and the articles. No DOM, storage or network.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.js",
+    "./references": "./src/data/references.js",
+    "./articles/*": "./articles/*"
+  },
+  "devDependencies": {
+    "yaml": "^2.9.1"
+  }
+}

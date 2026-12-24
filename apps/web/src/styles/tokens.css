@@ -1,0 +1,78 @@
+/* Colours. Every lens, guide and tradition has its own (--c) and the text colour that reads on it (--on). */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fff, #161518);
+  --ink: light-dark(#1b1a1f, #f3f1ee);
+  --mute: light-dark(#5c5a63, #b3b0b8);
+  --soft: light-dark(#f1f0f2, #232127);
+  --line: light-dark(#dcdade, #3a373f);
+  --dark: #1b1a1f;
+
+  --display: Gabarito, Figtree, system-ui, sans-serif;
+  --text: Figtree, system-ui, sans-serif;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+.big5 {
+  --c: #0b7568;
+  --on: #fff;
+}
+.types {
+  --c: #2f4fd8;
+  --on: #fff;
+}
+.ennea {
+  --c: #cf3a1c;
+  --on: #fff;
+}
+.disc {
+  --c: #f6b91a;
+  --on: var(--dark);
+}
+.values {
+  --c: #86308f;
+  --on: #fff;
+}
+.needs {
+  --c: #557a1c;
+  --on: #fff;
+}
+.close {
+  --c: #f08b45;
+  --on: var(--dark);
+}
+.parts {
+  --c: #b0124f;
+  --on: #fff;
+}
+.story {
+  --c: #b7d948;
+  --on: var(--dark);
+}
+.joys {
+  --c: #63cdb9;
+  --on: var(--dark);
+}
+.mindful {
+  --c: #f3a6b8;
+  --on: var(--dark);
+}
+.stoic {
+  --c: #69636f;
+  --on: #fff;
+}
+.zen {
+  --c: light-dark(#211f24, #efeae0);
+  --on: light-dark(#fff, #1b1a1f);
+}
+.tao {
+  --c: #a9d3ea;
+  --on: var(--dark);
+}
+.ru {
+  --c: #8a5528;
+  --on: #fff;
+}
+.exist {
+  --c: #24466f;
+  --on: #fff;
+}

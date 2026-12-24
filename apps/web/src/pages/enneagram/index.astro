@@ -1,0 +1,12 @@
+---
+import Shelf from '../../layouts/Shelf.astro';
+import AboutFramework from '../../components/AboutFramework.astro';
+import EnneagramFigure from '../../components/EnneagramFigure.jsx';
+import KindBrowser from '../../islands/KindBrowser.jsx';
+---
+
+<Shelf shelf="ennea">
+  <EnneagramFigure />
+  <KindBrowser client:load lens="ennea" />
+  <AboutFramework lens="ennea" />
+</Shelf>

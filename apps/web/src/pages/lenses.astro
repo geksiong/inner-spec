@@ -1,0 +1,31 @@
+---
+import { traditions } from '@inner-spec/core';
+import Base from '../layouts/Base.astro';
+import Item from '../components/Item.jsx';
+import { Lenses, Guides } from '../islands/MyLenses.jsx';
+import { to } from '../lib/paths.js';
+---
+
+<Base title="Ways of seeing yourself" tab="lenses">
+  <section class="pad">
+    <h1>Ways of seeing yourself</h1>
+    <p>Each framework asks a different question. None of them has the whole answer.</p>
+    <a class="btn" href={to.together}>
+      Put them together
+    </a>
+    <h2>Personality frameworks</h2>
+    <Lenses client:load />
+    <h2>Beyond personality</h2>
+    <p>
+      What you want, what you need, who you are close to, how you came to be here and what makes it worth it.
+    </p>
+    <Guides client:load />
+    <h2>Traditions</h2>
+    <p>These do not sort you into a type. They ask who is being sorted.</p>
+    <ul class="list">
+      {traditions.map((t) => (
+        <Item href={to.tradition(t.id)} colour={t.id} icon={t.id} title={t.name} text={t.asks} />
+      ))}
+    </ul>
+  </section>
+</Base>

@@ -1,0 +1,19 @@
+{
+  "name": "@inner-spec/web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@astrojs/preact": "^6.1.7",
+    "@inner-spec/core": "^1.0.0",
+    "astro": "^7.5.3",
+    "preact": "^11.3.0",
+    "preact-render-to-string": "^6.8.4"
+  }
+}

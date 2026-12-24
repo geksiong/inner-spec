@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import MySpec from '../islands/MySpec.jsx';
+---
+
+<Base title="My spec" tab="me">
+  <MySpec client:only="preact" />
+</Base>

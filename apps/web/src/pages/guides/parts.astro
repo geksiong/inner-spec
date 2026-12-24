@@ -1,0 +1,8 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import PartsGuide from '../../islands/PartsGuide.jsx';
+---
+
+<Guide guide="parts">
+  <PartsGuide client:only="preact" />
+</Guide>

@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import { whereItIsSaved } from '../lib/words.js';
+import { to } from '../lib/paths.js';
+---
+
+<Base title="About">
+  <section class="pad">
+    <h1>About Inner spec</h1>
+    <p>
+      Inner spec helps you understand what popular personality frameworks say, try each one on, and use what
+      you learn to work better with other people.
+    </p>
+    <p>Made by Gek Siong.</p>
+    <h2>What it is not</h2>
+    <p>
+      It is not the Myers-Briggs Type Indicator, an official Enneagram or DISC assessment, or a clinical tool.
+      The questions were written for this app and have not been validated. Please do not use it for hiring,
+      promotion or diagnosis. If you are struggling, a doctor or counsellor can help in ways an app cannot.
+    </p>
+    <h2>How your picture is made</h2>
+    <ul>
+      <li>
+        Each lens keeps its own scoring: scales for the Big Five, four preferences for the sixteen types, nine
+        patterns for the Enneagram, most and least choices for DISC.
+      </li>
+      <li>You have the last word. If you choose a type, your choice replaces the score.</li>
+      <li>
+        Results are translated into six shared dimensions so they can be compared. That translation is our own
+        judgement.
+      </li>
+      <li>Practices are suggested to balance your leanings, and they change each day.</li>
+    </ul>
+    <h2>Beyond personality</h2>
+    <p>
+      The values exercise follows Shalom Schwartz's ten values, with our own wording and scoring. The guides
+      on needs, closeness, inner voices, life story and small joys are prompts, not tests. What you answer
+      there is never added to My spec or to your copied profile. Only a full backup includes it.
+    </p>
+    <h2>Traditions</h2>
+    <p>
+      Ideas from Zen, Stoicism, Taoism, mindfulness, Confucian thought and existentialism are paraphrased,
+      with the source named so that you can read the original.
+    </p>
+    <a class="link" href={to.references}>
+      See all references
+    </a>
+    <h2>Privacy</h2>
+    <p>{whereItIsSaved}</p>
+    <a class="link" href={to.privacy}>
+      Read the privacy note
+    </a>
+    <h2>Names</h2>
+    <p class="small mute">
+      MBTI and Myers-Briggs Type Indicator are trademarks of The Myers &amp; Briggs Foundation. DiSC is a
+      trademark of John Wiley &amp; Sons. Inner spec is not affiliated with or endorsed by either.
+    </p>
+  </section>
+</Base>

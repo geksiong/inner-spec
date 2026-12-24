@@ -1,0 +1,85 @@
+---
+import { getEntry } from 'astro:content';
+import { kinds } from '@inner-spec/core';
+import Base from '../../../layouts/Base.astro';
+import Article from '../../../components/Article.astro';
+import References from '../../../components/References.astro';
+import TopicList from '../../../components/TopicList.astro';
+import LensActions from '../../../islands/LensActions.jsx';
+import { frameworkPaths } from '../../../lib/frameworks.js';
+import { TRAITS, to } from '../../../lib/paths.js';
+
+export const getStaticPaths = frameworkPaths;
+const { lens } = Astro.props;
+const entry = await getEntry('frameworks', Astro.params.slug);
+const traits =
+  lens.id === 'big5'
+    ? await Promise.all(
+        [...'OCEAN'].map(async (code) => ({
+          code,
+          name: kinds.big5[code].name,
+          about: (await getEntry('bigFive', TRAITS[code])).data.about,
+        })),
+      )
+    : [];
+---
+
+<Base title={lens.name} description={lens.gist} tab="lenses">
+  <section class={`field ${lens.id}`}>
+    <div class="pad">
+      <h1>{lens.name}</h1>
+      <p class="asks">{lens.asks}</p>
+      <p>{lens.gist}</p>
+      <LensActions client:load lens={lens.id} />
+    </div>
+  </section>
+  <section class="pad">
+    <h2>How it sees the self</h2>
+    <p>{lens.self}</p>
+    <h2>Where it comes from</h2>
+    <p>{lens.origin}</p>
+    <div class="two sides">
+      <div>
+        <h2>Good for</h2>
+        <ul>
+          {lens.good.map((x) => (
+            <li>{x}</li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h2>Handle with care</h2>
+        <ul>
+          {lens.limits.map((x) => (
+            <li>{x}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+    <h2>How solid is it?</h2>
+    <div class="note">
+      <h3>{lens.evidence}</h3>
+      <p>{lens.evidenceText}</p>
+    </div>
+    {traits.length > 0 && (
+      <>
+        <h2>The five scales</h2>
+        <div class="facts">
+          {traits.map((t) => (
+            <div>
+              <h3>
+                <a href={to.kind('big5', t.code)}>{t.name}</a>
+              </h3>
+              <p>{t.about}</p>
+            </div>
+          ))}
+        </div>
+      </>
+    )}
+    <h2>In depth</h2>
+    <Article entry={entry} />
+    <h2>Read further</h2>
+    <TopicList framework={lens.id} />
+    <References ids={entry.data.refs} />
+  </section>
+</Base>

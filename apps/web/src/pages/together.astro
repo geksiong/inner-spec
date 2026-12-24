@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import Together from '../islands/Together.jsx';
+---
+
+<Base title="Putting it together" tab="me">
+  <Together client:only="preact" />
+</Base>

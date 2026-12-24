@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Scope from '../islands/Scope.jsx';
+import HomeBands from '../islands/HomeBands.jsx';
+import { Lenses, GuidesToTry } from '../islands/MyLenses.jsx';
+import { today } from '../lib/words.js';
+import { to } from '../lib/paths.js';
+---
+
+<Base tab="today">
+  <Scope client:load />
+  <HomeBands client:load builtOn={today()} />
+  <section class="pad">
+    <h2>Your lenses</h2>
+    <Lenses client:load />
+    <h2>Beyond personality</h2>
+    <GuidesToTry client:load />
+    <p class="small mute">
+      These are reflections, not assessments. Inner spec does not replace the official instruments or a
+      professional.
+    </p>
+    <p class="small mute">
+      Made by Gek Siong. <a href={to.about}>About</a> and <a href={to.privacy}>privacy</a>
+    </p>
+  </section>
+</Base>

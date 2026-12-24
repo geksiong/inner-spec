@@ -1,0 +1,50 @@
+---
+import { getEntry } from 'astro:content';
+import { kinds } from '@inner-spec/core';
+import { kindRefs } from '@inner-spec/core/references';
+import Base from '../../layouts/Base.astro';
+import Article from '../../components/Article.astro';
+import Misread from '../../components/Misread.astro';
+import Pager from '../../components/Pager.jsx';
+import References from '../../components/References.astro';
+import { kindPaths, siblings } from '../../lib/kinds.js';
+import { to } from '../../lib/paths.js';
+
+export const getStaticPaths = kindPaths('big5');
+const { code } = Astro.props;
+const trait = kinds.big5[code];
+const entry = await getEntry('bigFive', Astro.params.slug);
+---
+
+<Base title={trait.name} description={entry.data.about} tab="library">
+  <section class="field big5">
+    <div class="pad">
+      <h1>{trait.name}</h1>
+      <p>{entry.data.about}</p>
+      <a class="btn alt" href={to.kinds('big5')}>
+        All five traits
+      </a>
+    </div>
+  </section>
+  <section class="pad">
+    <div class="facts">
+      <div>
+        <h3>Higher</h3>
+        <p>{trait.hi}</p>
+      </div>
+      <div>
+        <h3>Near the middle</h3>
+        <p>{trait.mid}</p>
+      </div>
+      <div>
+        <h3>Lower</h3>
+        <p>{trait.lo}</p>
+      </div>
+    </div>
+    <Misread items={entry.data.misread} />
+    <h2>In depth</h2>
+    <Article entry={entry} />
+    <References ids={kindRefs.big5} />
+    <Pager items={siblings('big5')} current={code} all={to.kinds('big5')} label="More of this kind" />
+  </section>
+</Base>

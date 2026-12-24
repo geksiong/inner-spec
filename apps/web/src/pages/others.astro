@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import Others from '../islands/Others.jsx';
+import { to } from '../lib/paths.js';
+---
+
+<Base title="Working with someone" tab="others">
+  <section class="pad">
+    <h1>Working with someone</h1>
+    <p>Think of one person. Tap only what you have actually seen them do, and leave the rest.</p>
+    <Others client:only="preact" />
+    <div class="note">
+      <h3>The empty boat</h3>
+      <p>
+        If a drifting boat bumps yours, you are not angry. If someone is in it, you shout. Most of the time,
+        people are not aiming at you.
+      </p>
+      <a class="link" href={to.practice('boat')}>
+        Try the practice
+      </a>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,11 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Quiz from '../../../islands/Quiz.jsx';
+---
+
+<Base title="What matters to you, questions" focus>
+  <Quiz client:only="preact" lens="values" />
+  <noscript>
+    <p class="pad">The questions need JavaScript, because your answers never leave this browser.</p>
+  </noscript>
+</Base>

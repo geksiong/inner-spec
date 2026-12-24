@@ -1,0 +1,51 @@
+/* Six traditions: ways of holding the self lightly. */
+export const traditions = [
+  {
+    id: 'mindful',
+    name: 'Mindfulness',
+    asks: 'What is here right now?',
+    gist: 'Paying attention to the present on purpose, without judging it.',
+    self: 'Your personality is a set of habits you can watch. The part that is watching is not one of them.',
+    root: 'Rooted in Buddhist meditation and widely taught today in secular form.',
+  },
+  {
+    id: 'stoic',
+    name: 'Stoicism',
+    asks: 'What is mine to control?',
+    gist: 'Put your effort into your own judgements and actions, and meet the rest with good grace.',
+    self: 'You did not choose your temperament. You do choose what you do with it, and that choice is your character.',
+    root: 'Began in Athens around 300 BCE. The best-known voices are Seneca, Epictetus and Marcus Aurelius.',
+  },
+  {
+    id: 'zen',
+    name: 'Zen',
+    asks: 'Who is asking?',
+    gist: 'Direct experience before explanation, found in sitting still and in ordinary work.',
+    self: 'Every type is a story about you. Zen is interested in who you are before the story starts.',
+    root: 'A school of Mahayana Buddhism that formed in China as Chan and grew in Japan, Korea and Vietnam.',
+  },
+  {
+    id: 'tao',
+    name: 'Taoism',
+    asks: 'Where am I forcing it?',
+    gist: 'Move with the grain of things. Soft and yielding often outlasts hard and rigid.',
+    self: 'Opposites need each other. Your quiet and your loud, your order and your mess, are one movement.',
+    root: 'Drawn from the Tao Te Ching and the Zhuangzi, compiled in China roughly 2,300 years ago.',
+  },
+  {
+    id: 'ru',
+    name: 'Confucian thought',
+    asks: 'Who am I to the people around me?',
+    gist: 'You become yourself through your relationships, and through small acts done with care.',
+    self: "There is no finished self underneath your roles. You are someone's child, friend and colleague, and you become a person by doing those things well.",
+    root: 'Begins with Confucius, who lived in China around 500 BCE. His conversations were collected by later followers in the Analects.',
+  },
+  {
+    id: 'exist',
+    name: 'Existentialism',
+    asks: 'What am I choosing?',
+    gist: 'You were given a situation, not a nature. What you do with it is up to you.',
+    self: 'You are not a type that acts in certain ways. You act, and that is how you become someone.',
+    root: 'Grew in Europe in the 19th and 20th centuries, from Kierkegaard and Nietzsche to Heidegger, Sartre and Beauvoir.',
+  },
+];

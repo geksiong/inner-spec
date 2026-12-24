@@ -1,0 +1,13 @@
+---
+const { by, title, year, kind, url, note } = Astro.props.source;
+---
+
+<li>
+  {url ? <a href={url}>{title}</a> : <b>{title}</b>}
+  <br />
+  {[by, year].filter(Boolean).join(', ')}
+  <br />
+  <span class="small mute">
+    {kind}. {note}
+  </span>
+</li>

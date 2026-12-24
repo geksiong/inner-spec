@@ -1,0 +1,18 @@
+---
+import { lenses } from '@inner-spec/core';
+import Shelf from '../../layouts/Shelf.astro';
+import TopicList from '../../components/TopicList.astro';
+
+const order = ['types', 'ennea', 'disc', 'big5'];
+---
+
+<Shelf shelf="topics">
+  <h2>Personality in general</h2>
+  <TopicList />
+  {order.map((id) => (
+    <>
+      <h2>{lenses.find((l) => l.id === id).name}</h2>
+      <TopicList framework={id} />
+    </>
+  ))}
+</Shelf>

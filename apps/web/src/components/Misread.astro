@@ -1,0 +1,17 @@
+---
+const { items } = Astro.props;
+---
+
+{items?.length > 0 && (
+  <>
+    <h2>Often misread</h2>
+    <div class="misread">
+      {items.map((m) => (
+        <div>
+          <p class="claim">{m.claim}</p>
+          <p>{m.answer}</p>
+        </div>
+      ))}
+    </div>
+  </>
+)}

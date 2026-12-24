@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Search from '../islands/Search.jsx';
+import { shelves } from '../lib/shelves.js';
+import { to } from '../lib/paths.js';
+
+const topics = (await getCollection('topics')).length;
+---
+
+<Base title="Library" tab="library">
+  <section class="pad">
+    <h1>Library</h1>
+    <p>Everything the app knows, to browse or search.</p>
+    <Search client:load>
+      <h2>Browse</h2>
+      <div class="shelves">
+        {shelves(topics).map((x) => (
+          <a class={`field ${x.colour}`} href={x.href}>
+            <b>{x.name}</b>
+            <span>{x.size}</span>
+          </a>
+        ))}
+      </div>
+      <p>
+        Looking for exercises? They are under <a href={to.practices}>Practice</a>.
+      </p>
+    </Search>
+  </section>
+</Base>
