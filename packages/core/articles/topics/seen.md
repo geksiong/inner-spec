@@ -12,7 +12,7 @@ Researchers suggest that we know more about our own less visible traits, such as
 
 ### How far apart?
 
-In one long-term study, self-ratings and observer ratings agreed most on extraversion (a correlation of .59) and least on neuroticism (.27).
+In one long-term study, the way people rated themselves and the way others rated them agreed only modestly. Neither view is the whole picture.
 
 ### Try this
 
