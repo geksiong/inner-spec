@@ -6,7 +6,7 @@ misread:
   - claim: Ikigai is where passion, skill, need and pay overlap.
     answer: That diagram was drawn in 2011 by Andres Zuzunaga, a Spanish astrologer, and was about purpose. A blogger replaced the word "purpose" with "ikigai" in 2014, and it spread.
   - claim: It is about your career.
-    answer: In one Japanese survey only about a third of people counted work as their ikigai.
+    answer: In a 2010 survey of 2,000 Japanese adults, only 31% counted work as their ikigai.
   - claim: You have one, and you must find it.
     answer: People usually name several. In a 2025 survey the average was eight or nine.
 question: What would you miss first if your ordinary days were taken away?
@@ -16,6 +16,7 @@ refs:
   - ikiness
   - ikibook
   - sone
+  - ikiwork
 ---
 
 ### What the word means

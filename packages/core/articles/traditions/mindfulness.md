@@ -34,7 +34,7 @@ A personality habit usually runs unseen: the quick reply, the withdrawal, the jo
 
 ### What the research says
 
-A 2014 review of 47 trials found moderate evidence that mindfulness programmes ease anxiety and depression, and weaker evidence for stress. It found no sign that they work better than other active treatments such as exercise or medication.
+A 2014 review of 47 trials found moderate evidence that mindfulness programmes ease anxiety and depression a little, and weaker evidence for stress. It found no sign that they work better than other active treatments such as exercise or medication.
 
 ### A caution
 

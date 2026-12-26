@@ -28,7 +28,7 @@ It may help to see worry and distance as strategies. If people came when you cal
 
 ### Can it change?
 
-Yes, though not on command. One study followed more than 4,900 adults with repeated surveys. Events such as a new relationship moved people at first, and most then drifted back. Lasting changes were small on average and very different from person to person. On the whole, people became a little more secure over time.
+Yes, though not on command. One study followed more than 4,900 adults with repeated surveys. About half of the life events it looked at, such as a new relationship, shifted people at first, and only about a quarter left a lasting change. Those lasting changes were small on average and very different from person to person. On the whole, people became less insecure over time, though the authors warn that taking part in the study may explain some of that.
 
 ### When worry meets distance
 

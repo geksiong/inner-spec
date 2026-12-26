@@ -5,7 +5,7 @@ framework: types
 order: 3
 misread:
   - claim: Introverts are shy.
-    answer: Shyness is tension and discomfort around people. Introversion is wanting less of it. In one study of 947 students the two were only weakly related.
+    answer: Shyness is tension and discomfort around people. Introversion is wanting less of it. In one study of 947 students, shyness and not seeking company were only weakly related.
   - claim: Extraverts are shallow.
     answer: They often reach depth by talking. The first version is just said aloud.
   - claim: Introverts do not like people.

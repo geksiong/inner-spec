@@ -54,7 +54,7 @@ export const references = {
     title: 'Myers-Briggs Type Indicator',
     year: '',
     kind: 'Overview',
-    url: 'https://en.wikipedia.org/wiki/INTJ',
+    url: 'https://en.wikipedia.org/wiki/Myers%E2%80%93Briggs_Type_Indicator',
     note: 'Gathers the history, the research and the criticism in one place.',
   },
   enneainst: {
@@ -313,7 +313,7 @@ export const references = {
     year: '2020',
     kind: 'Research',
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7612040',
-    note: 'Even in early childhood, attachment often changes, and more often toward security.',
+    note: 'Even in early childhood attachment is only moderately stable. Security was the most stable kind.',
   },
   narrative: {
     by: 'D. P. McAdams and K. C. McLean',
@@ -435,6 +435,14 @@ export const references = {
     kind: 'Commentary',
     url: 'https://nesslabs.com/ikigai',
     note: 'On the everyday sense of the word.',
+  },
+  ikiwork: {
+    by: 'World Economic Forum',
+    title: 'Is this Japanese concept the secret to a long life?',
+    year: '2017',
+    kind: 'Commentary',
+    url: 'https://weforum.org/stories/2017/08/is-this-japanese-concept-the-secret-to-a-long-life',
+    note: 'Reports the 2010 survey on work and ikigai.',
   },
   ikibook: {
     by: 'Héctor García and Francesc Miralles',
