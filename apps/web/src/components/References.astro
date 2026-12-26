@@ -2,6 +2,7 @@
 /* ids: from references.js. more: sources that belong to this page only. */
 import { references } from '@inner-spec/core/references';
 import ReferenceItem from './ReferenceItem.astro';
+import { to } from '../lib/paths.js';
 const { ids = [], more = [] } = Astro.props;
 ---
 
@@ -11,3 +12,7 @@ const { ids = [], more = [] } = Astro.props;
     <ReferenceItem source={source} />
   ))}
 </ul>
+<p class="small mute">
+  Written with the help of AI, which can make mistakes. Check the source before you rely on a claim.
+  <a href={`${to.about}#ai`}>How AI was used</a>
+</p>

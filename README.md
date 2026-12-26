@@ -2,7 +2,7 @@
 
 A mobile-first site for looking at yourself through several popular frameworks (Big Five, sixteen types, Enneagram, DISC), your values, needs and life story, and six traditions. It also helps you understand and work with other people. It is for reflection and does not replace a proper assessment.
 
-Made by Gek Siong.
+Made by Gek Siong, with much of the writing and code done with the help of Claude, an AI model by Anthropic.
 
 Everything a visitor writes stays in their own browser. There are no accounts, no analytics and no server.
 
