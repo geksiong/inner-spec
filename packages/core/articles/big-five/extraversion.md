@@ -36,7 +36,7 @@ Extraverts are more likely to look for support and to work on the problem. Intro
 
 ### Ways to grow
 
-In a week-long experiment, acting more extraverted lifted most people's mood, but introverts gained less and were more tired. So borrow it in small amounts: one question in a meeting, or one invitation a week. If you are very outgoing, practise an evening alone without a screen.
+In a small week-long experiment, acting more extraverted lifted people's mood on average. Introverts gained less, and looking back they reported more tiredness and more unpleasant feelings. So borrow it in small amounts: one question in a meeting, or one invitation a week. If you are very outgoing, practise an evening alone without a screen.
 
 ### Working with differences
 

@@ -20,7 +20,7 @@ Its two halves are compassion, which is feeling for others, and politeness, whic
 
 ### What the research links it to
 
-In several large datasets agreeable people earned less, especially men. They also had more satisfying lives, stronger friendships and less stress. The link with performance at work is small. Women score higher than men on average, with a great deal of overlap.
+In three datasets agreeable people earned less. The gap was large for men and small for women. In one of the three, agreeable people were also more satisfied with life, had stronger social networks, took more part in their community and felt less stress. The link with performance at work is small. Women score higher than men on average, with a great deal of overlap.
 
 ### At work
 
@@ -36,7 +36,7 @@ Higher: you may look after everybody else and resent it later. Lower: you may tr
 
 ### Ways to grow
 
-To be firmer, turn down one small request this week without giving three reasons. To be warmer, ask a question before you disagree, and wait for the answer. The trait tends to rise a little in early adulthood.
+To be firmer, turn down one small request this week without giving three reasons. To be warmer, ask a question before you disagree, and wait for the answer. The trait tends to rise in early adulthood.
 
 ### Working with differences
 

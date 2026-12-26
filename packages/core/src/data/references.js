@@ -587,7 +587,7 @@ export const references = {
     title: 'A systematic review of personality trait change through intervention',
     year: '2017',
     kind: 'Research',
-    url: 'https://experts.illinois.edu/en/publications/a-systematic-review-of-personality-trait-change-through-intervent/',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/28054797/',
     note: 'Combined 207 studies of therapy and other programmes. Emotional stability changed most.',
   },
   hudson: {

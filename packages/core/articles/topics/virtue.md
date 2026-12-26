@@ -23,7 +23,7 @@ Conscientiousness is the trait employers love. Yet in one study of 1,258 employe
 
 ### The price of being nice
 
-In several large datasets agreeable people earned less, especially men. The same research linked agreeableness to a more satisfying life, stronger friendships and less stress. Which result is "better" depends on what you are counting.
+In three datasets agreeable people earned less. The gap was large for men and small for women. One of the three also linked agreeableness to a more satisfying life, stronger social networks and less stress. Which result is "better" depends on what you are counting.
 
 ### Is worry useful?
 
