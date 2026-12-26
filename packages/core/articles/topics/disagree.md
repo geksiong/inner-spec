@@ -28,7 +28,7 @@ We place every result on six shared dimensions. When two of them land on opposit
 
 ### First, rule out the dull reasons
 
-You may have been near the middle, where one answer can tip you over. You may have pictured work for one set of questions and home for another. You may have answered as the person you would like to be. Or our translation may be off, because placing an Enneagram type on a scale of warmth is our own judgement and not research.
+You may have been near the middle, where one answer can tip you over. You may have pictured work for one set of questions and home for another. You may have answered as the person you would like to be. Or our translation may be off, because placing an Enneagram type on a scale such as drive or focus is our own judgement and not research.
 
 ### Same word, different meaning
 
