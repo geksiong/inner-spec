@@ -28,4 +28,4 @@ Treat your stress pattern as an early warning light. Learn what the first small 
 
 ### What the research says
 
-The 2021 review found two studies, and neither supported the lines. Both looked at people at one point in time, which is a weak way to test an idea about movement. For now it is a tool for reflection, not a fact.
+The 2021 review found little research on the lines, and little support for them. An idea about movement is also hard to test, because you would have to follow the same people for some time. For now it is a tool for reflection, not a fact.

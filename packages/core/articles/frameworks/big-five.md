@@ -13,7 +13,7 @@ It began with words, not a theory. If a personality difference matters, the idea
 
 ### What it can predict
 
-The traits are linked to many life outcomes. When one researcher retested 78 published links, about 85% held up, though often more weakly than first reported. These are tendencies across many people. They cannot tell you what one person will do.
+The traits are linked to many life outcomes. When one researcher retested 78 published links, most of them held up, though often more weakly than first reported. These are tendencies across many people. They cannot tell you what one person will do.
 
 ### What it leaves out
 

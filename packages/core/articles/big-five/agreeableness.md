@@ -36,7 +36,7 @@ Higher: you may look after everybody else and resent it later. Lower: you may tr
 
 ### Ways to grow
 
-To be firmer, turn down one small request this week without giving three reasons. To be warmer, ask a question before you disagree, and wait for the answer. The trait tends to rise in early adulthood.
+To be firmer, turn down one small request this week without giving three reasons. To be warmer, ask a question before you disagree, and wait for the answer. Many people also become more agreeable as they grow older.
 
 ### Working with differences
 

@@ -23,4 +23,4 @@ Read both descriptions on your type's page and notice which one people who know 
 
 ### What the research says
 
-Very little has been done. The 2021 review found one study that tested wings, and it did not find neighbouring types together more often than chance. The reviewers thought the test itself was debatable.
+Very little has been done. The 2021 review found little support for wings in the research there is. That does not rule them out, but there is no good evidence for them yet.

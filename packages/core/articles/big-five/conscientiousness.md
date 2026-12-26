@@ -37,7 +37,7 @@ Higher scorers tend to work on the problem and look at it in a new way. That hel
 
 ### Ways to grow
 
-The trait tends to rise from early adulthood into midlife without any special effort. To help it along, tie one habit to something you already do. If you have too much of it, leave one thing visibly unfinished and see what happens. In one study performance dipped at the very top of the scale.
+Many people become more conscientious during adult life without any special effort. To help it along, tie one habit to something you already do. If you have too much of it, leave one thing visibly unfinished and see what happens. In one study performance dipped at the very top of the scale.
 
 ### Working with differences
 

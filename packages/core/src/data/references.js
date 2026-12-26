@@ -404,6 +404,14 @@ export const references = {
     url: 'https://plato.stanford.edu/entries/existentialism/',
     note: 'Covers freedom, bad faith, anxiety and living with others.',
   },
+  ambiguity: {
+    by: 'Simone de Beauvoir',
+    title: 'The Ethics of Ambiguity, part 2',
+    year: '1947',
+    kind: 'Original text',
+    url: 'https://www.marxists.org/reference/subject/ethics/de-beauvoir/ambiguity/ch02.htm',
+    note: 'Where she argues that to will oneself free is also to will others free.',
+  },
   sartre: {
     by: 'Jean-Paul Sartre',
     title: 'Existentialism Is a Humanism',
@@ -588,7 +596,7 @@ export const references = {
     year: '2019',
     kind: 'Research summary',
     url: 'https://www.psychologicalscience.org/news/releases/personality-traits-life-outcomes-replication.html',
-    note: 'Christopher Soto retested 78 published links. About 85% held up, often more weakly than first reported.',
+    note: 'Christopher Soto retested 78 published links. Most held up, often more weakly than first reported.',
   },
   roberts: {
     by: 'B. W. Roberts and colleagues',
