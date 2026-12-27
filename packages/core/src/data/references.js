@@ -248,8 +248,8 @@ export const references = {
     title: 'Fukanzazengi, universal recommendation for zazen',
     year: '1200s',
     kind: 'Original text',
-    url: 'https://web.stanford.edu/%7Efunn/zazen_instructions/Fukanzazengi.pdf',
-    note: 'Two pages of instructions for sitting.',
+    url: 'https://www.upaya.org/wp-content/uploads/2020/07/FUKANZAZENGI.pdf',
+    note: 'Short instructions for sitting, in several English translations.',
   },
   ding: {
     by: 'Attributed to Zhuang Zhou',
